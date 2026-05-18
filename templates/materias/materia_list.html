@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Listado de materias</h2>
+
+<ul class="list-group">
+
+    {% for m in materia_list %}
+
+        <li class="list-group-item">
+            {{ m.nombre }}
+        </li>
+
+    {% endfor %}
+
+</ul>
+
+<nav aria-label="Paginado">
+
+    <ul class="pagination justify-content-center mt-3">
+
+        {% if page_obj.has_previous %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="?page={{ page_obj.previous_page_number }}">
+
+               Anterior
+
+            </a>
+
+        </li>
+
+        {% endif %}
+
+        <li class="page-item active">
+
+            <span class="page-link">
+                {{ page_obj.number }}
+            </span>
+
+        </li>
+
+        {% if page_obj.has_next %}
+
+        <li class="page-item">
+
+            <a class="page-link"
+               href="?page={{ page_obj.next_page_number }}">
+
+               Siguiente
+
+            </a>
+
+        </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endblock %}
